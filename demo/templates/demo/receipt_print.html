@@ -1,0 +1,61 @@
+{% extends "demo/base.html" %}
+{% block content %}
+
+<div class="container mt-4" id="receipt-area">
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-3">📄 Distribution Receipt</h2>
+
+        <table class="table table-bordered">
+            <tr>
+                <th>Date</th>
+                <td>{{ date }}</td>
+            </tr>
+            <tr>
+                <th>Recipient</th>
+                <td>{{ recipient.name }}<br>{{ recipient.phone }}</td>
+            </tr>
+            <tr>
+                <th>Volunteer</th>
+                <td>{{ volunteer.name }}</td>
+            </tr>
+            <tr>
+                <th>Book</th>
+                <td>{{ book.title }}</td>
+            </tr>
+            <tr>
+                <th>Quantity</th>
+                <td>{{ quantity }}</td>
+            </tr>
+            <tr>
+                <th>Price per Book</th>
+                <td>Rs. {{ price }}</td>
+            </tr>
+            <tr>
+                <th>Total Price</th>
+                <td><strong>Rs. {{ total_price }}</strong></td>
+            </tr>
+        </table>
+    </div>
+</div>
+<div class="text-center mt-3">
+            <button onclick="printReceipt()" class="btn btn-secondary me-2">🖨️ Print Receipt</button>
+            <a href="{% url 'demo:distribution_create' %}" class="btn btn-success">Distribute More</a>
+        </div>
+
+<script>
+function printReceipt() {
+    let printContents = document.getElementById("receipt-area").innerHTML;
+    let original = document.body.innerHTML;
+
+    // Replace body content with receipt only
+    document.body.innerHTML = printContents;
+
+    window.print();
+
+    // Restore full page after printing
+    document.body.innerHTML = original;
+    location.reload();
+}
+</script>
+
+{% endblock %}

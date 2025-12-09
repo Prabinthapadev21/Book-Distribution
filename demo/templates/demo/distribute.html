@@ -1,0 +1,57 @@
+{% extends "demo/base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4"> Distribute Books</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label><strong>Select Volunteer</strong></label>
+                <select name="volunteer" class="form-control" required>
+                    <option value="">-- Select Volunteer --</option>
+                    {% for v in volunteers %}
+                    <option value="{{ v.id }}">{{ v.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label><strong>Select Recipient</strong></label>
+                <select name="recipient" class="form-control" required>
+                    <option value="">-- Select Recipient --</option>
+                    {% for r in recipients %}
+                    <option value="{{ r.id }}">{{ r.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label><strong>Select Book</strong></label>
+                <select name="book" class="form-control" required>
+                    <option value="">-- Select Book --</option>
+                    {% for b in books %}
+                    <option value="{{ b.id }}">
+                        {{ b.title }} (Price: Rs. {{ b.price }} | Stock: {{ b.total_stock }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label><strong>Quantity</strong></label>
+                <input type="number" name="quantity" class="form-control" min="1" required>
+            </div>
+        </div>
+
+        <button class="btn btn-primary mt-3">Distribute</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

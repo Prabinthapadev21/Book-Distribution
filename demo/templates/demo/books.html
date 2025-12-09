@@ -1,0 +1,37 @@
+{% extends "demo/base.html" %}
+{% block content %}
+<h2>Books</h2>
+<form method="post" class="mb-3">
+  {% csrf_token %}
+  <div class="row">
+    <div class="col"><input class="form-control" name="title" placeholder="Title"></div>
+    <div class="col"><input class="form-control" name="language" placeholder="Language"></div>
+    <div class="col"><input class="form-control" name="stock" placeholder="Stock" type="number" min="0"></div>
+    <div class="col"><input class="form-control" name="price" placeholder="Price" type="number" min="0"></div>
+    <div class="col-auto"><button class="btn btn-primary">Add</button></div>
+  </div>
+</form>
+<h2>Not Sponsored</h2>
+<table class="table table-sm">
+  <thead><tr><th>S.N</th><th>Title</th><th>Lang</th><th>Stock</th><th>Price</th></tr></thead>
+  <tbody>
+    {% for b in books %}
+      <tr><td>{{ forloop.counter }}</td><td>{{ b.title }}</td><td>{{ b.language }}</td><td>{{ b.total_stock }}</td><td>{{b.price}}</td></tr>
+    {% empty %}
+      <tr><td colspan="4">No books</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Sponsored</h2>
+<table class="table table-sm">
+  <thead><tr><th>S.N</th><th>Title</th><th>Lang</th><th>Stock</th><th>Price</th></tr></thead>
+  <tbody>
+    {% for b in books %}
+      <tr><td>{{ forloop.counter }}</td><td>{{ b.title }}</td><td>{{ b.language }}</td><td>{{ b.total_stock }}</td><td>{{b.price}}</td></tr>
+    {% empty %}
+      <tr><td colspan="4">No books</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

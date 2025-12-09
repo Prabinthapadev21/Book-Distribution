@@ -1,0 +1,24 @@
+{% extends "demo/base.html" %}
+{% block content %}
+<h2>Recipients</h2>
+<form method="post" class="mb-3">
+  {% csrf_token %}
+  <div class="row">
+    <div class="col"><input class="form-control" name="name" placeholder="Name"></div>
+    <div class="col"><input class="form-control" name="phone" placeholder="Phone"></div>
+    <div class="col"><input class="form-control" name="address" placeholder="Address"></div>
+    <div class="col-auto"><button class="btn btn-primary">Add</button></div>
+  </div>
+</form>
+
+<table class="table table-sm">
+  <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Address</th></tr></thead>
+  <tbody>
+    {% for r in recipients %}
+      <tr><td>{{ forloop.counter }}</td><td>{{ r.name }}</td><td>{{ r.phone }}</td><td>{{ r.address }}</td></tr>
+    {% empty %}
+      <tr><td colspan="4">No recipients</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

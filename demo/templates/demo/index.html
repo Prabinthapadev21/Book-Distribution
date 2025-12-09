@@ -1,0 +1,100 @@
+{% extends "demo/base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h1 class="text-center mb-3">Gita Distribution Dashboard</h1>
+
+    <!-- Summary Cards -->
+    <div class="row text-center mb-4">
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h5>Total Book Stock</h5>
+                <h3>{{ total_books }}</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h5>Total Distributions</h5>
+                <h3>{{ dist_people_data|length }}</h3>
+            </div>
+        </div>  
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h5>Total Volunteers</h5>
+                <h3>1</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Buttons -->
+    <div class="text-center mb-4">
+        <a href="/admin/" class="btn btn-primary">Go to Django Admin Panel</a>
+    </div>
+
+    <!-- Charts -->
+    <h3 class="mt-5 text-center">📊 Book Distribution Analytics (Last 7 Days)</h3>
+
+    <!-- Chart 1: Books Distributed to People -->
+    <div class="card p-3 mb-4 shadow">
+        <h5 class="text-center mb-2">Books Distributed to People</h5>
+        <canvas id="peopleChart" height="120"></canvas>
+    </div>
+
+    <!-- Chart 2: Books Given to Recipients -->
+    <div class="card p-3 shadow">
+        <h5 class="text-center mb-2">Books Given to Recipients</h5>
+        <canvas id="recipientChart" height="120"></canvas>
+    </div>
+
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const peopleLabels = JSON.parse('{{ dist_people_labels|escapejs }}');
+const peopleData   = JSON.parse('{{ dist_people_data|escapejs }}');
+const recLabels    = JSON.parse('{{ dist_rec_labels|escapejs }}');
+const recData      = JSON.parse('{{ dist_rec_data|escapejs }}');
+
+// Chart 1
+new Chart(document.getElementById('peopleChart'), {
+    type: 'bar',
+    data: {
+        labels: peopleLabels,
+        datasets: [{
+            label: "Books Distributed",
+            data: peopleData,
+            backgroundColor: "rgba(54, 162, 235, 0.6)",
+            borderColor: "rgba(54, 162, 235, 1)",
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true } }
+    }
+});
+
+// Chart 2
+new Chart(document.getElementById('recipientChart'), {
+    type: 'line',
+    data: {
+        labels: recLabels,
+        datasets: [{
+            label: "Books Given to Recipients",
+            data: recData,
+            borderColor: "rgba(255,99,132,1)",
+            backgroundColor: "rgba(255,99,132,0.2)",
+            fill: true,
+            tension: 0.3
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+
+{% endblock %}

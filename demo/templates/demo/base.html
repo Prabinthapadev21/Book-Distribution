@@ -1,0 +1,112 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Gita Distribution</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Css link -->
+   <link rel="stylesheet" href="{% static 'css/style.css'%}">
+</head>
+<body>
+
+<!-- 🌟 MODERN GLASS NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-modern sticky-top py-3">
+  <div class="container">
+
+    <a class="navbar-brand" href="{% url 'demo:index' %}">
+      <img src="{% static 'assets/images/logo.png'%}" width="40" class="rounded-circle shadow-sm">
+      Gita Distribution
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <div class="ms-auto d-flex align-items-center gap-2 text-decoration-none">
+
+        <a class="nav-link-modern" href="{% url 'demo:volunteer_list_create' %}">Volunteers</a>
+        <a class="nav-link-modern" href="{% url 'demo:book_list_create' %}">Books</a>
+        <a class="nav-link-modern" href="{% url 'demo:recipient_list_create' %}">Recipients</a>
+
+        <a class="btn btn-glass btn-sm" href="{% url 'demo:distribution_create' %}">
+          <i class="bi bi-box-arrow-up-right"></i> Distribute
+        </a>
+
+        <a class="btn btn-glass btn-sm" href="{% url 'demo:distribution_list' %}">
+          <i class="bi bi-clock-history"></i> History
+        </a>
+        <a class="btn btn-glass btn-sm" href="{% url 'demo:logout' %}">
+          <i class="bi bi-clock-logout"></i> Logout
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- MAIN CONTENT -->
+<div class="container py-4">
+  {% if messages %}
+    {% for m in messages %}
+      <div class="alert alert-{{ m.tags }}">{{ m }}</div>
+    {% endfor %}
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</div>
+
+
+<!-- 🌙 ULTRA MODERN FOOTER -->
+<footer class="footer-modern mt-5">
+  <div class="container">
+    <div class="row justify-content-between">
+
+      <div class="col-md-4 text-center text-md-start mb-4">
+        <h3 class="fw-bold">Gita Distribution</h3>
+        <p class="text-light small">
+          “Distributing Srila Prabhupada's books is the highest welfare activity.”
+        </p>
+      </div>
+
+      <div class="col-md-4 text-center mb-4">
+        <h6 class="text-uppercase text-white-50 mb-3">Quick Links</h6>
+        <div class="d-flex flex-column gap-2">
+          <a href="{% url 'demo:index' %}" class="footer-link">Dashboard</a>
+          <a href="{% url 'demo:volunteer_list_create' %}" class="footer-link">Volunteers</a>
+          <a href="{% url 'demo:book_list_create' %}" class="footer-link">Books</a>
+          <a href="{% url 'demo:recipient_list_create' %}" class="footer-link">Recipients</a>
+        </div>
+      </div>
+
+      <div class="col-md-4 text-center text-md-end">
+        <h6 class="text-uppercase text-white-50 mb-3">Social</h6>
+        <div class="d-flex justify-content-center justify-content-md-end gap-3">
+          <a href="https://www.facebook.com/officialiskconnepal" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/iskcon_nepal/" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="https://github.com/Prabinthapadev21" class="social-icon"><i class="bi bi-github"></i></a>
+          <a href="https://iskconnepal.org/" class="social-icon"><i class="bi bi-globe"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center text-light small mt-4">
+      © 2025 Gita Seva • Made with ❤️ for Srila Prabhupada
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
